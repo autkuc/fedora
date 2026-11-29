@@ -47,6 +47,19 @@
 +pkg_check_modules(GF_LUA REQUIRED IMPORTED_TARGET lua)
 +add_library(gf_lua INTERFACE)
 +target_link_libraries(gf_lua INTERFACE PkgConfig::GF_LUA)
+--- a/src/core/CMakeLists.txt
++++ b/src/core/CMakeLists.txt
+@@ -63,7 +63,9 @@ if(BUILD_AND_STATIC_LINK_GPGME)
+   # if we need to static link gpgme
+   target_link_libraries(${LIBRARY_TARGET} PUBLIC GnuPGDeps)
+ else()
+-  target_link_libraries(${LIBRARY_TARGET} PUBLIC gpgme assuan gpg-error)
++  find_package(PkgConfig REQUIRED)
++  pkg_check_modules(GF_ASSUAN REQUIRED IMPORTED_TARGET libassuan)
++  target_link_libraries(${LIBRARY_TARGET} PUBLIC gpgme PkgConfig::GF_ASSUAN gpg-error)
+ endif()
+ 
+ # The generated module-build trust root: the public key this Host verifies
 --- a/src/res/CMakeLists.txt
 +++ b/src/res/CMakeLists.txt
 @@ -73,15 +73,3 @@ qt_add_resources(${LIBRARY_TARGET} "gftranslations"
