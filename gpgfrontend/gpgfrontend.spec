@@ -39,7 +39,7 @@ Requires:       gnupg2
 Requires:       hicolor-icon-theme
 Requires:       shared-mime-info
 Requires:       desktop-file-utils
-Requires:       qt6-translations
+Requires:       qt6-qttranslations
 Suggests:       libsecret
 
 %description
