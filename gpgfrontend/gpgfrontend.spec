@@ -12,6 +12,7 @@ Source0:        https://github.com/saturneric/GpgFrontend/archive/refs/tags/v%{v
 Source1:        https://github.com/saturneric/GpgFrontend-Modules/archive/%{modules_commit}.tar.gz#/gpgfrontend-modules-%{modules_commit}.tar.gz
 
 Patch0:         gpgfrontend-2.2.5-unbundle-deps.patch
+Patch1:         vmime-openssl4.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -46,7 +47,8 @@ GpgFrontend is a free, open-source, robust yet user-friendly, compact and
 cross-platform tool for OpenPGP encryption with a dual GnuPG and rPGP engine.
 
 %prep
-%autosetup -n GpgFrontend-%{version} -p1
+%autosetup -N -n GpgFrontend-%{version}
+%patch -P0 -p1
 
 rm -rf modules
 mkdir -p modules
@@ -59,6 +61,7 @@ git -C modules/src/m_email/vmime remote add origin https://git.bktus.com/GpgFron
 git -C modules/src/m_email/vmime fetch -q --depth 1 origin %{vmime_commit}
 git -C modules/src/m_email/vmime checkout -q FETCH_HEAD
 rm -rf modules/src/m_email/vmime/.git
+%patch -P1 -p1 -d modules/src/m_email/vmime
 
 %build
 export CARGO_HOME="%{_builddir}/.cargo"

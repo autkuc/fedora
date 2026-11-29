@@ -1,0 +1,14 @@
+--- a/src/vmime/net/tls/openssl/OpenSSLInitializer.cpp
++++ b/src/vmime/net/tls/openssl/OpenSSLInitializer.cpp
+@@ -123,9 +123,11 @@ void OpenSSLInitializer::initialize() {
+ 
+ #if OPENSSL_VERSION_NUMBER >=0x10100000L
+ 	vmime_uint64 flags = OPENSSL_INIT_LOAD_SSL_STRINGS | OPENSSL_INIT_LOAD_CONFIG;
++#if defined(OPENSSL_INIT_ENGINE_OPENSSL) && defined(OPENSSL_INIT_ENGINE_ALL_BUILTIN)
+ 	if (!isFIPSenabled) {
+ 		flags |= OPENSSL_INIT_ENGINE_OPENSSL | OPENSSL_INIT_ENGINE_ALL_BUILTIN;
+ 	}
++#endif
+ 	OPENSSL_init_ssl(flags, NULL);
+ #endif
+ 
