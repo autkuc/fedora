@@ -60,6 +60,20 @@
  endif()
  
  # The generated module-build trust root: the public key this Host verifies
+--- a/src/ui/lua/LuaState.cpp
++++ b/src/ui/lua/LuaState.cpp
+@@ -170,7 +170,11 @@ LuaState::LuaState() : LuaState(Limits{}) {}
+ 
+ LuaState::LuaState(Limits limits) : limits_(limits) {
+   alloc_.limit = limits_.memory_bytes;
++#if LUA_VERSION_NUM >= 505
++  l_ = lua_newstate(&LuaState::Allocate, &alloc_, luaL_makeseed(nullptr));
++#else
+   l_ = lua_newstate(&LuaState::Allocate, &alloc_);
++#endif
+   if (l_ == nullptr) return;
+ 
+   *static_cast<LuaState**>(lua_getextraspace(l_)) = this;
 --- a/src/res/CMakeLists.txt
 +++ b/src/res/CMakeLists.txt
 @@ -73,15 +73,3 @@ qt_add_resources(${LIBRARY_TARGET} "gftranslations"
