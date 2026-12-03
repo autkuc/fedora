@@ -1,5 +1,5 @@
 Name:           mangowm
-Version:        0.19.8
+Version:        0.19.9
 Release:        %autorelease
 Summary:        Lightweight tiling Wayland compositor with smooth animations
 
