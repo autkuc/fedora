@@ -1,7 +1,7 @@
 %global abi_ver 0.20
 
 Name:           wlroots
-Version:        0.20.2
+Version:        0.20.3
 Release:        %autorelease
 Summary:        A modular Wayland compositor library
 
