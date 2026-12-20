@@ -1,5 +1,5 @@
 Name:           starship
-Version:        1.28.0
+Version:        1.28.1
 Release:        %autorelease
 Summary:        The minimal, blazing-fast, and infinitely customizable prompt for any shell
 
